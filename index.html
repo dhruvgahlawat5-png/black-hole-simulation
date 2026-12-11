@@ -1,1 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d16">
+    <title>Black Hole Lab</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./src/main.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="eyebrow"><span class="status-dot"></span> A small guide to gravity <span class="eyebrow-divider"></span> MODEL 01</div>
+        <h1>Explore a black hole's <span>gravity well.</span></h1>
+        <p class="intro">Change the mass and see how the size of a simple, non-spinning black hole scales.</p>
+      </header>
 
+      <main>
+        <div class="sim-layout">
+          <section class="visual-card" aria-labelledby="visual-title">
+            <div class="card-heading">
+              <div>
+                <p class="section-label">SPATIAL GEOMETRY</p>
+                <h2 id="visual-title">Schwarzschild black hole</h2>
+              </div>
+              <span class="model-pill"><span class="pill-dot"></span> NON-SPINNING</span>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="spacetimeCanvas" aria-label="A spatial-slice embedding diagram of a non-spinning black hole">
+                Your browser does not support the canvas drawing used for this diagram.
+              </canvas>
+              <div class="canvas-stamp">ONE SPATIAL SLICE <span>·</span> EMBEDDING DIAGRAM</div>
+            </div>
+
+            <div class="visual-legend">
+              <span><i class="legend-ring"></i> Event horizon</span>
+              <span><i class="legend-grid"></i> Curved spatial grid</span>
+            </div>
+          </section>
+
+          <aside class="control-card" aria-labelledby="controls-title">
+            <div class="card-heading controls-heading">
+              <div>
+                <p class="section-label">ADJUST A PARAMETER</p>
+                <h2 id="controls-title">Black hole mass</h2>
+              </div>
+              <span class="control-index">01</span>
+            </div>
+
+            <label class="mass-label" for="massSlider">
+              <span>Mass</span>
+              <output id="massOutput" for="massSlider">20</output>
+              <span class="unit">M☉</span>
+            </label>
+            <input id="massSlider" type="range" min="10" max="50" step="1" value="20" aria-describedby="mass-help">
+            <div class="range-labels"><span>10 M☉</span><span>50 M☉</span></div>
+            <p id="mass-help" class="help-text">M☉ means one solar mass. The drawing uses the same scale as you move the slider.</p>
+
+            <div class="measurement">
+              <p class="measurement-label">SCHWARZSCHILD RADIUS</p>
+              <div class="measurement-value"><strong id="radiusOutput">59.1</strong><span>km</span></div>
+              <p class="measurement-caption">Distance from the center to the event horizon</p>
+            </div>
+
+            <div class="equation-card">
+              <p class="measurement-label">HORIZON SIZE</p>
+              <div class="equation">r<sub>s</sub> = <span>2GM</span> / c<sup>2</sup></div>
+              <p>Mass sets the scale of this model.</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="notes-grid" aria-label="About this model">
+          <article class="note-card">
+            <p class="section-label">WHAT YOU'RE SEEING</p>
+            <h2>A starting model</h2>
+            <p>This is a Schwarzschild black hole: isolated, non-spinning, and uncharged. It is the simplest black hole model and a useful baseline for learning.</p>
+          </article>
+          <article class="note-card">
+            <p class="section-label">HOW TO READ THE FUNNEL</p>
+            <h2>One slice of spacetime</h2>
+            <p>The grid is an embedding diagram of one spatial slice, not a literal fabric or the whole of spacetime. Its profile follows the Schwarzschild solution; the screen view is a way to make that geometry visible.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>BLACK HOLE LAB</span>
+        <span>A learning project in progress</span>
+      </footer>
+    </div>
+  </body>
+</html>
